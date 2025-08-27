@@ -2,7 +2,7 @@ import { micromark } from 'micromark';
 import { gfmHtml, gfm } from 'micromark-extension-gfm';
 import { math, mathHtml } from "micromark-extension-math";
 
-import { data } from './data';
+const data = await fetch('/data.md').then(res => res.text())
 
 const html = micromark(data, {
   extensions: [gfm(), math()],
